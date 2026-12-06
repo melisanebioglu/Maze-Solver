@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Maze {
 	
@@ -17,6 +18,12 @@ public class Maze {
 	    List<String> lines = Files.readAllLines(Path.of(fileName));
 
 	    rows = lines.size();
+	    
+	    if (rows == 0) 
+	    {
+	        throw new IOException("Maze file is empty!");
+	    }
+	    
 	    cols = lines.get(0).length();
 
 	    maze = new char[rows][cols];
@@ -42,6 +49,49 @@ public class Maze {
 	            System.out.print(maze[i][j]);
 	        }
 	        
+	        System.out.println();
+	    }
+	}
+	
+	
+	public void printMazeWithPath(List<Vertex> path, boolean weighted) {
+
+	    char[][] result = new char[rows][cols];
+
+	    for (int i = 0; i < rows; i++) 
+	    {
+	        result[i] = maze[i].clone();
+	    }
+
+
+	    for (int i = 0; i < path.size(); i++)
+	    {
+	        Vertex vertex = path.get(i);
+
+	        int row = vertex.getRow();
+	        int col = vertex.getCol();
+
+	        if (weighted)
+	        {	         
+	            if (i != 0 && i != path.size() - 1)
+	            {
+	                result[row][col] = ' ';
+	            }
+
+	        } 
+	        else 
+	        {
+	            result[row][col] = '.';
+	        }
+	    }
+
+
+	    for (int i = 0; i < rows; i++) 
+	    {
+	        for (int j = 0; j < cols; j++) 
+	        {
+	            System.out.print(result[i][j]);
+	        }
 	        System.out.println();
 	    }
 	}
@@ -75,7 +125,7 @@ public class Maze {
 	    return maze[row][col] != '#';
 	}
 	
-	
+
 
 	
 	

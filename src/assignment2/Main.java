@@ -1,67 +1,104 @@
+
 package assignment2;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Maze maze = new Maze();
+        String[] mazeFiles = {
+            "maze_test.txt",
+        };
 
-        try {
+        for (String fileName : mazeFiles) {
 
-            maze.loadMaze("maze_s.txt");
+            System.out.println("\n==================================");
+            System.out.println("Input: " + fileName);
+            System.out.println("==================================");
 
-            Graph graph = new Graph();
-            graph.buildGraph(maze);
+            try {
 
-            maze.printMaze();
+                Maze maze = new Maze();
+                maze.loadMaze(fileName);
 
-            System.out.println("\nVertex test:");
-            System.out.println(graph.getVertex("1-1").getName());
+                Graph graph = new Graph();
+                graph.buildGraph(maze);
 
-            System.out.println("\nNeighbors test:");
-            
-            for (Vertex neighbor : graph.getNeighbors("1-1"))
-            {
-                System.out.println(neighbor.getName());
+                Vertex start = graph.getVertex("0-1");
+
+                String endName = (maze.getRows() - 1) + "-"
+                        + (maze.getCols() - 2);
+
+                Vertex end = graph.getVertex(endName);
+
+                if (start == null || end == null) {
+                    System.out.println("Invalid start or end point!");
+                    continue;
+                }
+
+                // DFS
+                DFS dfs = new DFS();
+                PathResult dfsResult = dfs.solve(graph, start, end);
+
+                printResult("DFS", maze, graph, dfsResult);
+
+                // BFS
+                BFS bfs = new BFS();
+                PathResult bfsResult = bfs.solve(graph, start, end);
+
+                printResult("BFS", maze, graph, bfsResult);
+
+                // Shortest Path
+                ShortestPath shortestPath = new ShortestPath();
+                PathResult shortestResult =
+                        shortestPath.solve(graph, start, end);
+
+                printResult("Shortest Path", maze, graph, shortestResult);
+
+            } catch (IOException e) {
+
+                System.out.println("Error loading maze: " + e.getMessage());
             }
-
-
-            System.out.println("\nGraph:");
-            graph.printGraph();
-
-            List<Vertex> testPath = new ArrayList<>();
-
-            testPath.add(graph.getVertex("1-1"));
-            testPath.add(graph.getVertex("1-2"));
-            testPath.add(graph.getVertex("1-3"));
-
-            PathResult result = new PathResult(testPath, 3, 5);
-
-            System.out.println("\nPathResult test:");
-            System.out.println("Path length: " + result.getLength());
-            System.out.println("Total cost: " + result.getTotalCost());
-            System.out.println("Visited count: " + result.getVisitedCount());
-
-        } 
-        catch (IOException e) 
-        {
-            System.out.println("Error: " + e.getMessage());
         }
-        
-        
-        
     }
 
-    
-    
-    
-    
-    
-    
-    
+
+    public static void printResult(String algorithm, Maze maze, Graph graph, PathResult result) {
+
+        System.out.println("\n---------- " + algorithm + " Output ----------");
+
+        if (result.getPath().isEmpty()) {
+            System.out.println("No path found!");
+        } else {
+
+            System.out.println("Path:");
+
+            for (int i = 0; i < result.getPath().size(); i++) {
+                System.out.print(result.getPath().get(i).getName());
+
+                if (i < result.getPath().size() - 1) {
+                    System.out.print(" -> ");
+                }
+            }
+
+            System.out.println();
+
+            maze.printMazeWithPath(result.getPath(), false);
+
+            if (algorithm.equals("Shortest Path")) {
+                System.out.println("\nShortest path length: " + result.getLength() + " steps");
+            } else {
+                System.out.println("\nPath length: " + result.getLength() + " steps");
+            }
+        }
+
+        System.out.println("\nGraph statistics:");
+        System.out.println("|V| = " + graph.getVertexCount());
+        System.out.println("|E| = " + graph.getEdgeCount());
+        System.out.println("|Vvisited| = " + result.getVisitedCount());
+    }
+
+     
     
 }

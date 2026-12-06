@@ -46,6 +46,7 @@ public class Graph {
             }
         }
         
+        
         for (int row = 0; row < maze.getRows(); row++) 
         {
             for (int col = 0; col < maze.getCols(); col++) 
@@ -114,6 +115,24 @@ public class Graph {
     }
     
     
+   public int getVertexCount() {
+
+	    return vertices.size();
+	}
+   
+   
+   public int getEdgeCount() {
+
+	    int edgeCount = 0;
+
+	    for (List<Vertex> neighbors : adjacencyList.values()) 
+	    {
+	        edgeCount += neighbors.size();
+	    }
+
+	    return edgeCount / 2;
+	}
+
     
     
     
