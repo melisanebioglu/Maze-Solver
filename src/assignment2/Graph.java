@@ -18,6 +18,9 @@ public class Graph {
     
     
     public void buildGraph(Maze maze) {
+    	
+    	vertices.clear();
+    	adjacencyList.clear();
 
         for (int row = 0; row < maze.getRows(); row++)
         {

@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.ArrayList;
 
 public class Maze {
 	
@@ -56,44 +55,56 @@ public class Maze {
 	
 	public void printMazeWithPath(List<Vertex> path, boolean weighted) {
 
-	    char[][] result = new char[rows][cols];
+		 char[][] result = new char[rows][cols];
+		 
+		 for (int i = 0; i < rows; i++) 
+		    {
+		        result[i] = maze[i].clone();
+		    }
 
-	    for (int i = 0; i < rows; i++) 
-	    {
-	        result[i] = maze[i].clone();
-	    }
+		    if (weighted) 
+		    {
+		        boolean[][] pathCells = new boolean[rows][cols];
 
+		        for (Vertex vertex : path) 
+		        {
+		            int row = vertex.getRow();
+		            int col = vertex.getCol();
 
-	    for (int i = 0; i < path.size(); i++)
-	    {
-	        Vertex vertex = path.get(i);
+		            pathCells[row][col] = true;
+		        }
 
-	        int row = vertex.getRow();
-	        int col = vertex.getCol();
+		        for (int i = 0; i < rows; i++) 
+		        {
+		            for (int j = 0; j < cols; j++) 
+		            {
+		                if (maze[i][j] != '#' && !pathCells[i][j])
+		                {
+		                    result[i][j] = ' ';
+		                }
+		            }
+		        }
+		    }
+		    else 
+		    {
+		        for (Vertex vertex : path) 
+		        {
+		            int row = vertex.getRow();
+		            int col = vertex.getCol();
 
-	        if (weighted)
-	        {	         
-	            if (i != 0 && i != path.size() - 1)
-	            {
-	                result[row][col] = ' ';
-	            }
+		            result[row][col] = '.';
+		        }
+		    }
 
-	        } 
-	        else 
-	        {
-	            result[row][col] = '.';
-	        }
-	    }
+		    for (int i = 0; i < rows; i++) 
+		    {
+		        for (int j = 0; j < cols; j++)
+		        {
+		            System.out.print(result[i][j]);
+		        }
 
-
-	    for (int i = 0; i < rows; i++) 
-	    {
-	        for (int j = 0; j < cols; j++) 
-	        {
-	            System.out.print(result[i][j]);
-	        }
-	        System.out.println();
-	    }
+		        System.out.println();
+		    }	  
 	}
 	
 	
