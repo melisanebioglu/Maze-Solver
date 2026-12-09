@@ -86,40 +86,19 @@ public class Graph {
         adjacencyList.get(second.getName()).add(first);
         
     }
-    
-    
-    public void printGraph() {
-
-        for (String name : adjacencyList.keySet()) 
-        {
-            System.out.print(name + " -> ");
-
-            List<Vertex> neighbors = adjacencyList.get(name);
-
-            for (Vertex neighbor : neighbors) 
-            {
-                System.out.print(neighbor.getName() + " ");
-            }
-
-            System.out.println();
-        }
-    }
-    
+        
     
     public Vertex getVertex(String name) {
-    	
         return vertices.get(name);
     }
 
     
-    public List<Vertex> getNeighbors(String name) {
-    	
+    public List<Vertex> getNeighbors(String name) {   	
         return adjacencyList.get(name);
     }
     
     
    public int getVertexCount() {
-
 	    return vertices.size();
 	}
    
@@ -135,9 +114,7 @@ public class Graph {
 
 	    return edgeCount / 2;
 	}
-
-    
-    
+  
     
     
 }

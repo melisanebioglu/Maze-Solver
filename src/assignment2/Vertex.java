@@ -15,26 +15,22 @@ public class Vertex {
 	}
 	
 	
-	public int getRow() {
-		
+	public int getRow() {		
 	    return row;
 	}
 	
 
-	public int getCol() {
-		
+	public int getCol() {		
 	    return col;
 	}
 	
 
-	public int getCost() {
-		
+	public int getCost() {		
 	    return cost;
 	}
 	
 	
-	public String getName() {
-		
+	public String getName() {	
 	    return row + "-" + col;
 	}
 	

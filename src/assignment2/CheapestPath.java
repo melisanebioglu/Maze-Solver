@@ -25,30 +25,25 @@ public class CheapestPath implements MazeSolver {
         }
 
         
-        public Vertex getVertex() {
-        	
+        public Vertex getVertex() {        	
             return vertex;
         }
 
         
-        public int getCost() {
-        	
+        public int getCost() {      	
             return cost;
         }
 
         
-        public Vertex getPredecessor() {
-        	
+        public Vertex getPredecessor() {     	
             return predecessor;
         }
 
         
         @Override
-        public int compareTo(EntryPQ other) {
-        	
+        public int compareTo(EntryPQ other) {        	
             return Integer.compare(this.cost, other.cost);
-        }
-        
+        }      
        
     }
 

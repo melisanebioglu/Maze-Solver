@@ -108,20 +108,17 @@ public class Maze {
 	}
 	
 	
-	public int getRows() {
-		
+	public int getRows() {		
 	    return rows;
 	}
 
 	
-	public int getCols() {
-		
+	public int getCols() {		
 	    return cols;
 	}
 
 	
-	public char getCell(int row, int col) {
-		
+	public char getCell(int row, int col) {		
 	    return maze[row][col];
 	}
 	
@@ -137,8 +134,5 @@ public class Maze {
 	}
 	
 
-
-	
-	
 	
 }
